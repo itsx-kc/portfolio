@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karan Chhabra portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Karan Chhabra, a Cloud and DevOps Engineer working with Microsoft Azure, AKS, Azure DevOps and Databricks. Visitors read his experience, tech stack, delivery pipeline, education and projects, and can type commands into a working terminal in the hero. Dark control-room look with a blueprint grid, condensed industrial headings and kubectl-style tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a plant control room. Deep slate-blue blueprint grid, condensed industrial display type,
+   azure for structure, amber for the one live signal, green only for "Running" state. Single theme by choice. */
+:root{color-scheme:dark;--bg:#0b1624;--panel:#10203396;--panel-solid:#112236;--line:#24405f;--ink:#e6eef7;--muted:#8fa6bf;--azure:#4cb4ff;--amber:#ffb547;--ok:#5fd39a;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);
+background-image:linear-gradient(#4cb4ff0d 1px,transparent 1px),linear-gradient(90deg,#4cb4ff0d 1px,transparent 1px);background-size:40px 40px}
+a{color:var(--azure)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 8px}
+h2{font:800 clamp(34px,5vw,52px)/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px;text-wrap:balance}
+.cmd{font:500 13px var(--mono);color:var(--azure);margin:0 0 10px}.cmd::before{content:"$ ";color:var(--muted)}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(3px)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #5fd39a26;margin-right:8px;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#0b1624e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font:600 14px var(--mono);color:var(--ink);text-decoration:none}.brand b{color:var(--amber);font-weight:600}
+.nav nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.nav nav a{font:500 13px var(--mono);color:var(--muted);text-decoration:none;padding:4px 0}
+.nav nav a:hover{color:var(--ink)}
+</style>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">karan@azure<b>:~$</b></a>
+  <nav aria-label="Sections">
+    <a href="#stack">stack</a><a href="#pipeline">pipeline</a><a href="#experience">experience</a><a href="#education">education</a><a href="#projects">projects</a><a href="#contact">contact</a>
+  </nav>
+</div></header>
+
+<style>
+#top{padding:56px 0 24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.status{font:500 13px var(--mono);color:var(--muted);margin:0 0 18px}
+h1{font:800 clamp(64px,11vw,136px)/.86 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--azure)}
+.role{font:600 clamp(18px,2.4vw,22px)/1.3 var(--body);margin:22px 0 10px}
+.role em{font-style:normal;color:var(--amber)}
+.hero p.sum{color:var(--muted);max-width:54ch;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--mono);padding:11px 18px;border-radius:4px;text-decoration:none;border:1px solid var(--azure);color:var(--azure);background:transparent;cursor:pointer}
+.btn.primary{background:var(--azure);color:#06223a}.btn:hover{filter:brightness(1.15)}
+.term{font:400 13.5px/1.65 var(--mono);overflow:hidden;box-shadow:0 24px 60px #0008}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.term-bar span{margin-left:8px}
+#term-out{padding:14px 16px 4px;height:330px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+#term-out .p{color:var(--azure)}#term-out .o{color:var(--ink)}#term-out .m{color:var(--muted)}#term-out .g{color:var(--ok)}#term-out .a{color:var(--amber)}
+.term-in{display:flex;align-items:center;gap:8px;padding:8px 16px 14px}
+.term-in label{color:var(--azure)}
+#term-input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;caret-color:var(--amber);padding:4px 0}
+#term-input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 14px}
+.chips button{font:500 12px var(--mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:3px;padding:3px 9px;cursor:pointer}
+.chips button:hover{color:var(--ink);border-color:var(--azure)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}#term-out{height:260px}}
+</style>
+<section id="top"><div class="wrap hero">
+  <div>
+    <p class="status"><span class="dot"></span>deployment/karan-chhabra · Running at JSW Energy</p>
+    <h1>Karan <span>Chhabra</span></h1>
+    <p class="role">Cloud &amp; DevOps Engineer <em>/</em> Azure · AKS · Azure DevOps · Databricks</p>
+    <p class="sum">I deliver CI/CD, Kubernetes and data-platform deployments on Microsoft Azure for in-house applications and for solar and wind operations, across Development, UAT and Production.</p>
+    <div class="cta">
+      <a class="btn primary" href="#experience">View experience</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="panel term" aria-label="Interactive terminal">
+    <div class="term-bar"><i></i><i></i><i></i><span>bash — karan@azure</span></div>
+    <div id="term-out" aria-live="polite"><span class="p">$ whoami</span>
+<span class="o">Karan Chhabra, Cloud &amp; DevOps Engineer</span>
+<span class="p">$ kubectl get deployments -n career</span>
+<span class="m">NAME                     STATUS      WHERE</span>
+<span class="o">assistant-manager        <span class="g">Running</span>     JSW Energy</span>
+<span class="o">be-computer-engineering  <span class="a">Completed</span>   Thapar University, 2025</span>
+<span class="p">$ kubectl config get-contexts</span>
+<span class="o">* azure-dev   azure-uat   azure-prod</span>
+<span class="m">This terminal works. Type help, or pick a command below.</span>
+</div>
+    <div class="term-in"><label for="term-input">$</label><input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></div>
+    <div class="chips" id="term-chips"><button type="button">skills</button><button type="button">experience</button><button type="button">education</button><button type="button">projects</button><button type="button">contact</button></div>
+  </div>
+</div></section>
+
+<style>
+.ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.ns{padding:0;overflow:hidden}
+.ns h3{font:600 13px var(--mono);margin:0;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--amber)}
+.ns h3 small{color:var(--muted);font-weight:400;font-size:12px}
+.ns ul{list-style:none;margin:0;padding:6px 0}
+.ns li{display:flex;justify-content:space-between;gap:12px;padding:6px 16px;font:400 13.5px var(--mono)}
+.ns li span:last-child{color:var(--ok);font-size:12px;white-space:nowrap}
+.ns li:hover{background:#4cb4ff12}
+.ns.dim h3{color:var(--azure)}.ns.dim li span:last-child{color:var(--muted)}
+</style>
+<section id="stack"><div class="wrap">
+  <p class="cmd">kubectl get pods --all-namespaces</p>
+  <h2>Tech stack</h2>
+  <p class="lede">Every tool I work with, grouped by namespace. The first five are what I run in production at JSW Energy. The last two come from university and earlier projects.</p>
+  <div class="ns-grid">
+    <div class="panel ns"><h3>cloud <small>/ Microsoft Azure</small></h3><ul>
+      <li><span>Microsoft Azure</span><span>● Running</span></li><li><span>Azure Kubernetes Service (AKS)</span><span>● Running</span></li><li><span>Azure Key Vault</span><span>● Running</span></li><li><span>Azure Databricks</span><span>● Running</span></li><li><span>Azure CLI</span><span>● Running</span></li></ul></div>
+    <div class="panel ns"><h3>containers <small>/ Docker &amp; Kubernetes</small></h3><ul>
+      <li><span>Docker</span><span>● Running</span></li><li><span>Kubernetes manifests</span><span>● Running</span></li><li><span>Services &amp; ingress</span><span>● Running</span></li><li><span>Liveness &amp; readiness probes</span><span>● Running</span></li><li><span>kubectl</span><span>● Running</span></li></ul></div>
+    <div class="panel ns"><h3>cicd <small>/ automation &amp; scripting</small></h3><ul>
+      <li><span>Azure DevOps Pipelines</span><span>● Running</span></li><li><span>Reusable YAML templates</span><span>● Running</span></li><li><span>Branch &amp; path triggers</span><span>● Running</span></li><li><span>Bash</span><span>● Running</span></li><li><span>Python</span><span>● Running</span></li></ul></div>
+    <div class="panel ns"><h3>data-platform <small>/ Databricks</small></h3><ul>
+      <li><span>Databricks Asset Bundles</span><span>● Running</span></li><li><span>Databricks CLI</span><span>● Running</span></li><li><span>Job workflows (DAGs)</span><span>● Running</span></li><li><span>PostgreSQL</span><span>● Running</span></li></ul></div>
+    <div class="panel ns"><h3>security-net <small>/ identity &amp; networking</small></h3><ul>
+      <li><span>Service principals</span><span>● Running</span></li><li><span>OAuth M2M</span><span>● Running</span></li><li><span>SAS tokens</span><span>● Running</span></li><li><span>DNS &amp; firewall diagnostics</span><span>● Running</span></li><li><span>RDP diagnostics</span><span>● Running</span></li></ul></div>
+    <div class="panel ns dim"><h3>foundations <small>/ languages &amp; databases</small></h3><ul>
+      <li><span>C++</span><span>○ Ready</span></li><li><span>Java</span><span>○ Ready</span></li><li><span>JavaScript, HTML, CSS</span><span>○ Ready</span></li><li><span>MySQL, MongoDB</span><span>○ Ready</span></li><li><span>Git</span><span>○ Ready</span></li></ul></div>
+    <div class="panel ns dim"><h3>creative <small>/ design &amp; video</small></h3><ul>
+      <li><span>Photoshop</span><span>○ Ready</span></li><li><span>Premiere Pro</span><span>○ Ready</span></li><li><span>Final Cut</span><span>○ Ready</span></li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.flow{padding:22px;overflow-x:auto}
+.lane{display:flex;align-items:stretch;gap:0;min-width:820px}
+.lane+.lane{margin-top:14px}
+.lane-tag{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.lane-tag:first-child{margin-top:0}
+.node{flex:1;background:var(--panel-solid);border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-width:0}
+.node b{display:block;font:600 14px var(--mono);color:var(--ink)}
+.node small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:4px}
+.node.hot{border-color:var(--amber)}.node.hot b{color:var(--amber)}
+.link{flex:0 0 44px;align-self:center;height:2px;background:repeating-linear-gradient(90deg,var(--azure) 0 8px,transparent 8px 14px);background-size:14px 2px;animation:flow 0.7s linear infinite;position:relative}
+.link::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--azure)}
+@keyframes flow{to{background-position:14px 0}}
+.envs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.env{font:500 11px var(--mono);padding:2px 7px;border-radius:3px;border:1px solid var(--ok);color:var(--ok)}
+.env.wip{border-color:var(--amber);color:var(--amber)}
+.vault{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font:400 12.5px var(--mono);color:var(--muted)}
+.vault b{color:var(--azure);font-weight:500}
+</style>
+<section id="pipeline"><div class="wrap">
+  <p class="cmd">az pipelines run --branch main</p>
+  <h2>How I ship</h2>
+  <p class="lede">The delivery path I build and maintain. One Azure DevOps pipeline feeds two lanes: containerised applications on AKS and job deployments on Databricks.</p>
+  <div class="panel flow">
+    <p class="lane-tag">Lane A · applications</p>
+    <div class="lane">
+      <div class="node"><b>git push</b><small>Branch-based triggers and path filters decide what runs</small></div><div class="link"></div>
+      <div class="node"><b>Azure DevOps</b><small>Reusable YAML with conditional stages per environment</small></div><div class="link"></div>
+      <div class="node"><b>Docker image</b><small>Micro-frontends built as independent modules (Module Federation)</small></div><div class="link"></div>
+      <div class="node hot"><b>AKS</b><small>Manifests, services, ingress, liveness and readiness probes</small></div>
+    </div>
+    <p class="lane-tag">Lane B · data platform</p>
+    <div class="lane">
+      <div class="node"><b>git push</b><small>Job-level change detection skips unchanged jobs</small></div><div class="link"></div>
+      <div class="node"><b>Azure DevOps</b><small>Conditional unit tests, then Databricks CLI</small></div><div class="link"></div>
+      <div class="node"><b>Asset Bundle</b><small>Databricks Asset Bundles package each job workflow</small></div><div class="link"></div>
+      <div class="node hot"><b>Databricks jobs</b><small>DAG workflows</small><div class="envs"><span class="env">Dev ✓</span><span class="env">UAT ✓</span><span class="env">Prod ✓</span></div></div>
+    </div>
+    <div class="vault"><span><b>Azure Key Vault</b> supplies secrets to every environment</span><span><b>Service principals + OAuth M2M</b> authenticate the pipeline</span></div>
+  </div>
+</div></section>
+
+<style>
+.job{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:22px;padding:18px 20px}
+.job h3{font:800 30px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.job p{margin:4px 0 0;color:var(--muted)}
+.job .now{font:500 13px var(--mono);color:var(--ok)}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.ws{padding:20px;border-left:3px solid var(--azure)}
+.ws h4{font:600 15px var(--mono);margin:0 0 12px;color:var(--amber)}
+.ws ul{margin:0;padding-left:18px;display:grid;gap:10px}
+.ws li{font-size:15px;line-height:1.55}.ws li::marker{color:var(--azure)}
+</style>
+<section id="experience"><div class="wrap">
+  <p class="cmd">kubectl describe deployment karan -n jsw-energy</p>
+  <h2>Experience</h2>
+  <div class="panel job">
+    <div><h3>JSW Energy</h3><p>Assistant Manager, Analytics &amp; Digitalization (Cloud &amp; DevOps Engineer)</p></div>
+    <span class="now"><span class="dot"></span>Present</span>
+  </div>
+  <div class="work">
+    <div class="panel ws"><h4>Cloud migration &amp; Kubernetes</h4><ul>
+      <li>Contribute to migrating the Vijayanagar digital applications from on-premises servers to AKS: deployment manifests, services, ingress and environment validation.</li>
+      <li>Diagnose CrashLoopBackOff, readiness and liveness failures, then correct the manifests and health checks behind them.</li></ul></div>
+    <div class="panel ws"><h4>CI/CD automation</h4><ul>
+      <li>Enhanced Azure DevOps pipelines with branch-based triggers, path filters, conditional stages and reusable YAML, so releases are consistent across environments with fewer manual steps.</li>
+      <li>Initiated Module Federation for the Service Quality Audit and Digital Twin 3D applications, a micro-frontend approach that lets modules deploy independently.</li></ul></div>
+    <div class="panel ws"><h4>Databricks platform</h4><ul>
+      <li>Developing automated Databricks job deployment with Asset Bundles, Databricks CLI and Azure DevOps. Running across Development, UAT and Production.</li>
+      <li>Worked on job-level change detection and conditional unit tests to avoid redeploying unchanged jobs.</li>
+      <li>Investigated deployment failures involving OAuth M2M, service-principal credentials and blocked outbound TCP 443, coordinating fixes with the network and identity teams.</li></ul></div>
+    <div class="panel ws"><h4>Security, reliability &amp; operations</h4><ul>
+      <li>Led SAS token renewal across solar and wind sites, validating authentication and connectivity after each update.</li>
+      <li>Built a script that tests RDP access to DMZ servers across solar and wind sites and flags unreachable machines, replacing repetitive manual checks.</li>
+      <li>Manage Key Vault secrets across environments and support PostgreSQL databases for in-house applications.</li>
+      <li>Help the SCADA team restore disconnected sites, and wrote SOPs for secret updates, site restoration and Kubernetes troubleshooting.</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.hist{padding:6px 0;overflow-x:auto}
+.rev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 24px;padding:20px 22px;min-width:0}
+.rev+.rev{border-top:1px solid var(--line)}
+.rev .yr{font:500 13px var(--mono);color:var(--azure);font-variant-numeric:tabular-nums}
+.rev h3{margin:0;font:600 19px var(--body)}
+.rev .deg{color:var(--amber);font:500 13.5px var(--mono);margin:2px 0 10px}
+.rev ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:4px;font-size:15px}
+@media (max-width:560px){.rev{grid-template-columns:1fr}}
+</style>
+<section id="education"><div class="wrap">
+  <p class="cmd">helm history karan</p>
+  <h2>Education</h2>
+  <div class="panel hist">
+    <div class="rev"><span class="yr">2021 – 2025</span><div>
+      <h3>Thapar University, Patiala</h3><p class="deg">B.E. Computer Engineering</p>
+      <ul><li>'A' grades in Computer Networks, Network Programming and Operating Systems</li><li>Organising member of MAKEATHON, Microsoft Learn Student Chapter, TIET</li><li>Managed Marketing and Creativity for the annual cultural festival SATURNALIA</li></ul></div></div>
+    <div class="rev"><span class="yr">2008 – 2021</span><div>
+      <h3>Kundan Vidya Mandir School, Ludhiana</h3><p class="deg">Schooling</p>
+      <ul><li>Member of the Student Prefect Council for four years</li><li>Won a state-level table tennis competition with the school team</li><li>Guitar and drums in the school band</li></ul></div></div>
+  </div>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pc{padding:20px;display:flex;flex-direction:column;gap:10px}
+.pc h3{margin:0;font:800 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.pc p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font:500 11.5px var(--mono);border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--ink)}
+.pc .links{display:flex;gap:16px;font:500 13px var(--mono)}
+</style>
+<section id="projects"><div class="wrap">
+  <p class="cmd">git log --author=karantiet --oneline</p>
+  <h2>Projects</h2>
+  <p class="lede">My corporate platform work at JSW Energy, followed by things I built at university.</p>
+  <div class="proj">
+    <div class="panel pc"><h3>Integrated Digital Command Center</h3><p>JSW Energy's in-house tool for monitoring, operations and analytics of onboarded energy assets. I work on its cloud engineering.</p>
+      <div class="tags"><span>Cloud Engineering</span><span>Azure</span><span>Kubernetes (AKS)</span><span>Azure DevOps</span><span>CI/CD</span><span>Docker</span></div>
+      <div class="links"><a href="https://idccih.jsw.in/">idccih.jsw.in ↗</a></div></div>
+    <div class="panel pc"><h3>Thapar Eats</h3><p>A food-ordering website for the Thapar campus.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <div class="links"><a href="https://github.com/karantiet/Thapar-eats">GitHub ↗</a><a href="https://thapareats.netlify.app">Live demo ↗</a></div></div>
+    <div class="panel pc"><h3>First portfolio</h3><p>My original student portfolio site, hand-written in HTML, CSS and JavaScript.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <div class="links"><a href="https://github.com/karantiet/Karan-s-Portfolio">GitHub ↗</a><a href="https://karanchhabra.netlify.app/">Live ↗</a></div></div>
+  </div>
+</div></section>
+
+<style>
+#contact{padding-bottom:64px}
+.contact{padding:32px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;border-color:var(--azure)}
+.contact h2{margin-bottom:10px}.contact p{margin:0;color:var(--muted);max-width:44ch}
+.ch{display:grid;gap:10px}
+.ch a,.ch button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:500 14px var(--mono);color:var(--ink);background:var(--panel-solid);border:1px solid var(--line);border-radius:4px;padding:13px 16px;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
+.ch a:hover,.ch button:hover{border-color:var(--azure)}
+.ch small{color:var(--azure);font-size:12px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font:400 12.5px var(--mono);color:var(--muted)}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="panel contact">
+    <div><p class="cmd">curl -X POST karan/inbox</p><h2>Let's talk</h2><p>Open to conversations about cloud platforms, Kubernetes and CI/CD. Email is the fastest way to reach me.</p></div>
+    <div class="ch">
+      <button type="button" id="copy-mail"><span>chhabrakaran299@gmail.com</span><small id="copy-label">Copy email</small></button>
+      <a href="https://www.linkedin.com/in/chhabra-karan"><span>linkedin.com/in/chhabra-karan</span><small>LinkedIn ↗</small></a>
+      <a href="https://github.com/karantiet"><span>github.com/karantiet</span><small>GitHub ↗</small></a>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap">exit 0 · Karan Chhabra · Cloud &amp; DevOps Engineer</div></footer>
+
+<script>
+(function(){
+  var out=document.getElementById('term-out'),inp=document.getElementById('term-input');
+  function line(text,cls){var s=document.createElement('span');s.className=cls||'o';s.textContent=text+'\n';out.appendChild(s);}
+  function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView();}
+  var C={
+    help:function(){line('Commands: whoami, skills, experience, education, projects, contact, pipeline, kubectl get pods, clear','m');},
+    whoami:function(){line('Karan Chhabra, Cloud & DevOps Engineer at JSW Energy.');line('B.E. Computer Engineering, Thapar University, Patiala (2025).');},
+    skills:function(){
+      line('cloud          Azure, AKS, Key Vault, Azure Databricks, Azure CLI');
+      line('containers     Docker, Kubernetes, ingress, probes, kubectl');
+      line('cicd           Azure DevOps Pipelines, reusable YAML, Bash, Python');
+      line('data-platform  Asset Bundles, Databricks CLI, DAG workflows, PostgreSQL');
+      line('security-net   Service principals, OAuth M2M, SAS tokens, DNS, firewall');
+      line('→ scrolling to #stack','m');go('stack');},
+    'kubectl get pods':function(){
+      line('NAME               READY  STATUS','m');
+      ['aks','azure-devops','key-vault','databricks','docker','postgresql'].forEach(function(n){line((n+'                   ').slice(0,19)+'1/1    Running','g');});},
+    experience:function(){
+      line('JSW Energy · Assistant Manager, Analytics & Digitalization','a');
+      line('- On-prem to AKS migration, Kubernetes troubleshooting');
+      line('- Azure DevOps pipelines: triggers, path filters, reusable YAML');
+      line('- Databricks job deployment with Asset Bundles (Dev ✓ UAT ✓ Prod ✓)');
+      line('- Key Vault, SAS token renewal, RDP health-check script, SOPs');
+      line('→ scrolling to #experience','m');go('experience');},
+    pipeline:function(){line('git push → Azure DevOps → Docker image → AKS');line('git push → Azure DevOps → Asset Bundle → Databricks jobs');line('→ scrolling to #pipeline','m');go('pipeline');},
+    education:function(){line('2021–2025  B.E. Computer Engineering, Thapar University, Patiala');line('2008–2021  Kundan Vidya Mandir School, Ludhiana');line('→ scrolling to #education','m');go('education');},
+    projects:function(){line('idcc                  Cloud engineering, Azure, AKS');line('thapar-eats           HTML, CSS, JS');line('→ scrolling to #projects','m');go('projects');},
+    contact:function(){line('email     chhabrakaran299@gmail.com');line('linkedin  linkedin.com/in/chhabra-karan');line('github    github.com/karantiet');line('→ scrolling to #contact','m');go('contact');},
+    clear:function(){out.textContent='';},
+    'sudo hire karan':function(){line('Permission granted. See contact.','g');}
+  };
+  function run(raw){
+    var cmd=raw.trim().toLowerCase().replace(/\s+/g,' ');
+    line('$ '+raw.trim(),'p');
+    if(!cmd)return;
+    if(cmd==='ls')cmd='help';
+    if(C[cmd])C[cmd]();else line('command not found: '+raw.trim()+'. Type help.','a');
+    out.scrollTop=out.scrollHeight;
+  }
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){run(inp.value);inp.value='';}});
+  document.getElementById('term-chips').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')run(e.target.textContent);});
+  var btn=document.getElementById('copy-mail'),lab=document.getElementById('copy-label');
+  btn.addEventListener('click',function(){
+    var done=function(t){lab.textContent=t;setTimeout(function(){lab.textContent='Copy email';},1800);};
+    try{navigator.clipboard.writeText('chhabrakaran299@gmail.com').then(function(){done('Copied');},function(){done('Select and copy');});}catch(err){done('Select and copy');}
+  });
+})();
+</script>
+</body>
+</html>
