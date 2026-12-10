@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karan Chhabra portfolio</title>
-<meta name="claude:search" content="Personal portfolio website for Karan Chhabra, a Cloud and DevOps Engineer working with Microsoft Azure, AKS, Azure DevOps and Databricks. Visitors read his experience, tech stack, delivery pipeline, education and projects, and can type commands into a working terminal in the hero. Dark control-room look with a blueprint grid, condensed industrial headings and kubectl-style tables.">
+<meta name="claude:search" content="Personal portfolio website for Karan Chhabra, a Cloud and DevOps Engineer working with Microsoft Azure, AKS, Azure DevOps and Databricks. Visitors rotate a 3D model of a Kubernetes cluster built from his stack, read his experience, tech stack, delivery pipeline, education and projects, and can type commands into a working terminal in the hero. Dark control-room look with a blueprint grid, condensed industrial headings and kubectl-style tables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,11 +36,12 @@ header{position:sticky;top:0;z-index:5;background:#0b1624e6;backdrop-filter:blur
 .nav nav{display:flex;gap:4px 18px;flex-wrap:wrap}
 .nav nav a{font:500 13px var(--mono);color:var(--muted);text-decoration:none;padding:4px 0}
 .nav nav a:hover{color:var(--ink)}
+@media (max-width:700px){.nav{flex-wrap:nowrap;gap:14px}.nav nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}.nav nav::-webkit-scrollbar{display:none}.nav nav a{white-space:nowrap;padding:8px 0}.nav nav a:last-child{padding-right:28px}}
 </style>
 <header><div class="wrap nav">
   <a class="brand" href="#top">karan@azure<b>:~$</b></a>
   <nav aria-label="Sections">
-    <a href="#stack">stack</a><a href="#pipeline">pipeline</a><a href="#experience">experience</a><a href="#education">education</a><a href="#projects">projects</a><a href="#contact">contact</a>
+    <a href="#cluster">cluster</a><a href="#stack">stack</a><a href="#pipeline">pipeline</a><a href="#experience">experience</a><a href="#education">education</a><a href="#projects">projects</a><a href="#contact">contact</a>
   </nav>
 </div></header>
 
@@ -60,6 +61,18 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--azure)}
 .term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
 .term-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.term-bar span{margin-left:8px}
 #term-out{padding:14px 16px 4px;height:330px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+#term-out .ln{display:block;min-height:1.65em}
+#term-out .ln.in{animation:tin .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tin{from{opacity:0;transform:translateX(-14px);filter:blur(3px)}}
+.term{transition:border-color .25s,box-shadow .25s;position:relative}
+.term.exec{border-color:var(--amber);box-shadow:0 24px 60px #0008,0 0 0 1px #ffb54755,0 0 38px #ffb54730}
+.term-bar{position:relative}
+.term.exec .term-bar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:35%;background:linear-gradient(90deg,transparent,var(--amber),transparent);animation:sweep .9s linear infinite}
+@keyframes sweep{from{left:-35%}to{left:100%}}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.chips button{transition:transform .12s,color .15s,border-color .15s,background .15s}
+.chips button:active{transform:scale(.92)}
+.chips button.on{color:#06223a;background:var(--amber);border-color:var(--amber)}
 #term-out .p{color:var(--azure)}#term-out .o{color:var(--ink)}#term-out .m{color:var(--muted)}#term-out .g{color:var(--ok)}#term-out .a{color:var(--amber)}
 .term-in{display:flex;align-items:center;gap:8px;padding:8px 16px 14px}
 .term-in label{color:var(--azure)}
@@ -68,7 +81,8 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--azure)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 14px}
 .chips button{font:500 12px var(--mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:3px;padding:3px 9px;cursor:pointer}
 .chips button:hover{color:var(--ink);border-color:var(--azure)}
-@media (max-width:860px){.hero{grid-template-columns:1fr}#term-out{height:260px}}
+@media (max-width:860px){.hero{grid-template-columns:1fr}#term-out{height:280px}}
+@media (max-width:480px){h1{font-size:16.5vw}#top{padding-top:32px}.term{font-size:12.5px}.cta .btn{flex:1;text-align:center}section{padding-top:52px}}
 </style>
 <section id="top"><div class="wrap hero">
   <div>
@@ -86,9 +100,9 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--azure)}
     <div id="term-out" aria-live="polite"><span class="p">$ whoami</span>
 <span class="o">Karan Chhabra, Cloud &amp; DevOps Engineer</span>
 <span class="p">$ kubectl get deployments -n career</span>
-<span class="m">NAME                     STATUS      WHERE</span>
-<span class="o">assistant-manager        <span class="g">Running</span>     JSW Energy</span>
-<span class="o">be-computer-engineering  <span class="a">Completed</span>   Thapar University, 2025</span>
+<span class="m">NAME              STATUS</span>
+<span class="o">jsw-energy        <span class="g">Running</span></span>
+<span class="o">thapar-be-2025    <span class="a">Completed</span></span>
 <span class="p">$ kubectl config get-contexts</span>
 <span class="o">* azure-dev   azure-uat   azure-prod</span>
 <span class="m">This terminal works. Type help, or pick a command below.</span>
@@ -99,7 +113,51 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--azure)}
 </div></section>
 
 <style>
-.ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+#cluster{padding-top:40px}
+.cl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);overflow:hidden}
+.cl-stage{position:relative;min-height:440px;border-right:1px solid var(--line);background:radial-gradient(ellipse at 50% 55%,#4cb4ff1c,transparent 65%)}
+#cluster-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#cluster-canvas.drag{cursor:grabbing}
+.cl-hint{position:absolute;left:14px;bottom:10px;font:400 11.5px var(--mono);color:var(--muted);pointer-events:none}
+.cl-key{position:absolute;right:14px;bottom:10px;font:400 11.5px var(--mono);color:var(--muted);display:grid;gap:3px;pointer-events:none}
+.cl-key i{display:inline-block;width:9px;height:9px;margin-right:7px;border:1.5px solid var(--azure)}
+.cl-key i.cp{border-color:var(--amber);background:#ffb54755;transform:rotate(45deg)}.cl-key i.wn{background:#4cb4ff44}.cl-key i.pod{border:0;border-radius:50%;background:var(--ok)}
+.cl-side{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cl-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.cl-tabs button{font:500 12px var(--mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:3px;padding:5px 10px;cursor:pointer}
+.cl-tabs button[aria-pressed="true"]{color:#06223a;background:var(--amber);border-color:var(--amber)}
+.cl-side h3{font:800 28px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.cl-side h3 small{display:block;font:400 12.5px var(--mono);color:var(--muted);text-transform:none;letter-spacing:0;margin-top:6px}
+#cl-pods{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#cl-pods li{display:flex;justify-content:space-between;gap:10px;font:400 13.5px var(--mono);padding:6px 0;border-bottom:1px dashed var(--line)}
+#cl-pods li span:last-child{color:var(--ok);font-size:12px;white-space:nowrap}
+.tilt{transition:transform .18s ease-out;will-change:transform}
+@media (max-width:860px){.cl{grid-template-columns:1fr}.cl-stage{min-height:380px;border-right:0;border-bottom:1px solid var(--line)}.cl-key{top:10px;bottom:auto;left:14px;right:auto;display:flex;flex-wrap:wrap;gap:4px 14px}}
+</style>
+<section id="cluster"><div class="wrap">
+  <p class="cmd">kubectl cluster-info --context karan</p>
+  <h2>Cluster view</h2>
+  <p class="lede">My stack as a live 3D cluster. One control plane, five worker nodes, and a pod for every tool I run. Drag to rotate it, and select a node to inspect its pods.</p>
+  <div class="panel cl">
+    <div class="cl-stage">
+      <canvas id="cluster-canvas" role="img" aria-label="Rotating 3D model of a Kubernetes cluster with a control plane and five worker nodes named cloud, containers, cicd, data-platform and security-net"></canvas>
+      <div class="cl-key"><span><i class="cp"></i>control plane</span><span><i class="wn"></i>worker node</span><span><i class="pod"></i>pod</span></div>
+      <span class="cl-hint">drag to rotate · click a node</span>
+    </div>
+    <div class="cl-side">
+      <div class="cl-tabs" id="cl-tabs" role="group" aria-label="Select a node">
+        <button type="button" aria-pressed="true">cloud</button><button type="button" aria-pressed="false">containers</button><button type="button" aria-pressed="false">cicd</button><button type="button" aria-pressed="false">data-platform</button><button type="button" aria-pressed="false">security-net</button>
+      </div>
+      <h3 id="cl-name">node/cloud<small id="cl-meta">5 pods · all Running</small></h3>
+      <ul id="cl-pods">
+        <li><span>Microsoft Azure</span><span>● Running</span></li><li><span>Azure Kubernetes Service (AKS)</span><span>● Running</span></li><li><span>Azure Key Vault</span><span>● Running</span></li><li><span>Azure Databricks</span><span>● Running</span></li><li><span>Azure CLI</span><span>● Running</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
 .ns{padding:0;overflow:hidden}
 .ns h3{font:600 13px var(--mono);margin:0;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--amber)}
 .ns h3 small{color:var(--muted);font-weight:400;font-size:12px}
@@ -285,10 +343,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font:400 12.5px var(
 <script>
 (function(){
   var out=document.getElementById('term-out'),inp=document.getElementById('term-input');
-  function line(text,cls){var s=document.createElement('span');s.className=cls||'o';s.textContent=text+'\n';out.appendChild(s);}
+  var q=null,busy=false,term=out.parentNode,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function put(text,cls,anim){var s=document.createElement('span');s.className=(cls||'o')+' ln'+(anim?' in':'');s.textContent=text;out.appendChild(s);follow();return s;}
+  var anchor=null;function follow(){if(anchor){var l=out.lastElementChild,used=l.offsetTop+l.offsetHeight-anchor.offsetTop;out.style.paddingBottom=Math.max(4,out.clientHeight-used-8)+'px';}var max=out.scrollHeight-out.clientHeight;out.scrollTop=anchor?Math.min(max,anchor.offsetTop-out.offsetTop-3):max;}
+  function line(text,cls){if(q)q.push([text,cls]);else put(text,cls);}
   function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView();}
   var C={
-    help:function(){line('Commands: whoami, skills, experience, education, projects, contact, pipeline, kubectl get pods, clear','m');},
+    cluster:function(){line('1 control plane, 5 worker nodes, 24 pods Running','g');},
+    help:function(){line('Commands: whoami, cluster, skills, experience, education, projects, contact, pipeline, kubectl get pods, clear','m');},
     whoami:function(){line('Karan Chhabra, Cloud & DevOps Engineer at JSW Energy.');line('B.E. Computer Engineering, Thapar University, Patiala (2025).');},
     skills:function(){
       line('cloud          Azure, AKS, Key Vault, Azure Databricks, Azure CLI');
@@ -296,7 +358,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font:400 12.5px var(
       line('cicd           Azure DevOps Pipelines, reusable YAML, Bash, Python');
       line('data-platform  Asset Bundles, Databricks CLI, DAG workflows, PostgreSQL');
       line('security-net   Service principals, OAuth M2M, SAS tokens, DNS, firewall');
-      line('→ scrolling to #stack','m');go('stack');},
+      },
     'kubectl get pods':function(){
       line('NAME               READY  STATUS','m');
       ['aks','azure-devops','key-vault','databricks','docker','postgresql'].forEach(function(n){line((n+'                   ').slice(0,19)+'1/1    Running','g');});},
@@ -306,29 +368,170 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font:400 12.5px var(
       line('- Azure DevOps pipelines: triggers, path filters, reusable YAML');
       line('- Databricks job deployment with Asset Bundles (Dev ✓ UAT ✓ Prod ✓)');
       line('- Key Vault, SAS token renewal, RDP health-check script, SOPs');
-      line('→ scrolling to #experience','m');go('experience');},
-    pipeline:function(){line('git push → Azure DevOps → Docker image → AKS');line('git push → Azure DevOps → Asset Bundle → Databricks jobs');line('→ scrolling to #pipeline','m');go('pipeline');},
-    education:function(){line('2021–2025  B.E. Computer Engineering, Thapar University, Patiala');line('2008–2021  Kundan Vidya Mandir School, Ludhiana');line('→ scrolling to #education','m');go('education');},
-    projects:function(){line('idcc                  Cloud engineering, Azure, AKS');line('thapar-eats           HTML, CSS, JS');line('→ scrolling to #projects','m');go('projects');},
-    contact:function(){line('email     chhabrakaran299@gmail.com');line('linkedin  linkedin.com/in/chhabra-karan');line('github    github.com/karantiet');line('→ scrolling to #contact','m');go('contact');},
+      },
+    pipeline:function(){line('git push → Azure DevOps → Docker image → AKS');line('git push → Azure DevOps → Asset Bundle → Databricks jobs');},
+    education:function(){line('2021–2025  B.E. Computer Engineering, Thapar University, Patiala');line('2008–2021  Kundan Vidya Mandir School, Ludhiana');},
+    projects:function(){
+      line('idcc · Integrated Digital Command Center','a');
+      line('  JSW Energy in-house tool for monitoring, operations');
+      line('  and analytics of onboarded energy assets');
+      line('  role   cloud engineering','m');
+      line('  stack  Azure, AKS, Azure DevOps, CI/CD, Docker','m');
+      line('  url    idccih.jsw.in','m');
+      line('thapar-eats','a');
+      line('  Food-ordering website for the Thapar campus');
+      line('  stack  HTML, CSS, JavaScript','m');
+      line('  demo   thapareats.netlify.app','m');
+      line('  repo   github.com/karantiet/Thapar-eats','m');
+      line('first-portfolio','a');
+      line('  My original student portfolio site');
+      line('  stack  HTML, CSS, JavaScript','m');
+      line('  repo   github.com/karantiet/Karan-s-Portfolio','m');
+      line('3 projects listed','g');},
+    contact:function(){line('email     chhabrakaran299@gmail.com');line('linkedin  linkedin.com/in/chhabra-karan');line('github    github.com/karantiet');},
     clear:function(){out.textContent='';},
     'sudo hire karan':function(){line('Permission granted. See contact.','g');}
   };
-  function run(raw){
-    var cmd=raw.trim().toLowerCase().replace(/\s+/g,' ');
-    line('$ '+raw.trim(),'p');
+  function exec(raw){
+    var cmd=raw.toLowerCase().replace(/\s+/g,' ');
     if(!cmd)return;
     if(cmd==='ls')cmd='help';
-    if(C[cmd])C[cmd]();else line('command not found: '+raw.trim()+'. Type help.','a');
-    out.scrollTop=out.scrollHeight;
+    if(C[cmd])C[cmd]();else line('command not found: '+raw+'. Type help.','a');
+  }
+  function run(raw,chip){
+    if(busy)return;raw=raw.trim();
+    if(reduce){anchor=put('$ '+raw,'p');exec(raw);follow();return;}
+    busy=true;term.classList.add('exec');if(chip)chip.classList.add('on');
+    var s=put('$ ','p'),i=0;anchor=s;follow();
+    var typer=setInterval(function(){
+      i++;s.textContent='$ '+raw.slice(0,i)+(i<raw.length?'\u258b':'');follow();
+      if(i<raw.length)return;
+      clearInterval(typer);
+      setTimeout(function(){
+        q=[];exec(raw);var items=q;q=null,k=0;
+        (function next(){
+          if(k>=items.length){busy=false;term.classList.remove('exec');if(chip)chip.classList.remove('on');return;}
+          put(items[k][0],items[k][1],true);k++;setTimeout(next,70);
+        })();
+      },220);
+    },chip?32:1);
   }
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){run(inp.value);inp.value='';}});
-  document.getElementById('term-chips').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')run(e.target.textContent);});
+  document.getElementById('term-chips').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')run(e.target.textContent,e.target);});
   var btn=document.getElementById('copy-mail'),lab=document.getElementById('copy-label');
   btn.addEventListener('click',function(){
     var done=function(t){lab.textContent=t;setTimeout(function(){lab.textContent='Copy email';},1800);};
     try{navigator.clipboard.writeText('chhabrakaran299@gmail.com').then(function(){done('Copied');},function(){done('Select and copy');});}catch(err){done('Select and copy');}
   });
+})();
+</script>
+<script>
+(function(){
+  var NS=[
+    {n:'cloud',p:['Microsoft Azure','Azure Kubernetes Service (AKS)','Azure Key Vault','Azure Databricks','Azure CLI']},
+    {n:'containers',p:['Docker','Kubernetes manifests','Services & ingress','Liveness & readiness probes','kubectl']},
+    {n:'cicd',p:['Azure DevOps Pipelines','Reusable YAML templates','Branch & path triggers','Bash','Python']},
+    {n:'data-platform',p:['Databricks Asset Bundles','Databricks CLI','Job workflows (DAGs)','PostgreSQL']},
+    {n:'security-net',p:['Service principals','OAuth M2M','SAS tokens','DNS & firewall diagnostics','RDP diagnostics']}
+  ];
+  var cv=document.getElementById('cluster-canvas');if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d'),W=0,H=0,S=100,dpr=1,sel=0,rotY=0.5,rotX=0.52,t=0,drag=null,moved=0,visible=true,CAM=9;
+  var AZ=[76,180,255],AM=[255,181,71],OK=[95,211,154],BG=[13,28,46],FLOOR=0.2,R=1.55,TAU=6.2832;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nodes=NS.map(function(ns,i){var a=i/NS.length*TAU;return{x:Math.cos(a)*R,y:0,z:Math.sin(a)*R,a:a};});
+  var CUBE=[],CF=[[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6]];
+  for(var i=0;i<8;i++)CUBE.push([(i&1?1:-1),(i&2?1:-1),(i&4?1:-1)]);
+  var OCT=[[1,0,0],[-1,0,0],[0,1.25,0],[0,-1.25,0],[0,0,1],[0,0,-1]],OF=[[0,2,4],[0,4,3],[0,3,5],[0,5,2],[1,4,2],[1,3,4],[1,5,3],[1,2,5]];
+  function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+  function mix(c,k){return 'rgb('+Math.round(BG[0]+(c[0]-BG[0])*k)+','+Math.round(BG[1]+(c[1]-BG[1])*k)+','+Math.round(BG[2]+(c[2]-BG[2])*k)+')';}
+  function rot(x,y,z){var cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX),x1=x*cy+z*sy,z1=-x*sy+z*cy;return[x1,y*cx-z1*sx,y*sx+z1*cx];}
+  function proj(x,y,z){var r=rot(x,y,z),f=CAM/(CAM+r[2]);return{x:W/2+r[0]*f*S,y:H*0.56+r[1]*f*S,f:f,z:r[2]};}
+  function ring(cx,cz,rad,col,alpha,lw,dash){
+    ctx.beginPath();for(var k=0;k<=72;k++){var a=k/72*TAU,p=proj(cx+Math.cos(a)*rad,FLOOR,cz+Math.sin(a)*rad);if(k)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);}
+    ctx.strokeStyle=rgba(col,alpha);ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);
+  }
+  function solid(c,V,F,size,spin,col){
+    var cs=Math.cos(spin),sn=Math.sin(spin),Wd=V.map(function(v){return[c.x+(v[0]*cs+v[2]*sn)*size,c.y+v[1]*size,c.z+(-v[0]*sn+v[2]*cs)*size];});
+    var P=Wd.map(function(w){return proj(w[0],w[1],w[2]);});
+    var faces=F.map(function(f){
+      var nx=0,ny=0,nz=0,d=0;f.forEach(function(k){nx+=Wd[k][0]-c.x;ny+=Wd[k][1]-c.y;nz+=Wd[k][2]-c.z;d+=P[k].z;});
+      var r=rot(nx,ny,nz),l=Math.sqrt(r[0]*r[0]+r[1]*r[1]+r[2]*r[2])||1;
+      var sh=Math.max(0,(r[0]*-0.35+r[1]*-0.62+r[2]*-0.7)/l);
+      return{f:f,d:d/f.length,sh:sh};
+    }).sort(function(a,b){return b.d-a.d;});
+    ctx.lineJoin='round';
+    faces.forEach(function(fc){
+      ctx.beginPath();fc.f.forEach(function(k,j){if(j)ctx.lineTo(P[k].x,P[k].y);else ctx.moveTo(P[k].x,P[k].y);});ctx.closePath();
+      ctx.fillStyle=mix(col,0.14+0.72*fc.sh);ctx.fill();ctx.strokeStyle=rgba(col,0.85);ctx.lineWidth=1;ctx.stroke();
+    });
+  }
+  function glow(p,rad,col,a){var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);g.addColorStop(0,rgba(col,a));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(p.x,p.y,rad,rad*0.5,0,0,TAU);ctx.fill();}
+  function tag(text,x,y,on,small){
+    ctx.font=(on?'600 ':'500 ')+(small?11:12)+'px "IBM Plex Mono",monospace';
+    var w=ctx.measureText(text).width+16,h=small?20:22;x=Math.max(w/2+4,Math.min(W-w/2-4,x));
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,4);else ctx.rect(x-w/2,y-h/2,w,h);
+    ctx.fillStyle=on?rgba(AM,1):'rgba(11,22,36,.88)';ctx.fill();ctx.strokeStyle=on?rgba(AM,1):'rgba(36,64,95,1)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=on?'#06223a':'#e6eef7';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+0.5);
+  }
+  function pod(p){ctx.beginPath();ctx.arc(p.x,p.y,3.4*p.f,0,TAU);ctx.fillStyle=rgba(OK,1);ctx.fill();ctx.strokeStyle='rgba(11,22,36,.9)';ctx.lineWidth=1;ctx.stroke();}
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    var c0=proj(0,FLOOR,0);
+    glow(c0,S*1.1,AZ,0.10);
+    ring(0,0,2.1,AZ,0.14,1);ring(0,0,R,AZ,0.42,1.2);ring(0,0,0.62,AM,0.35,1,[3,5]);
+    for(var k=0;k<36;k++){var a=k/36*TAU,p1=proj(Math.cos(a)*2.1,FLOOR,Math.sin(a)*2.1),p2=proj(Math.cos(a)*(k%3?2.16:2.24),FLOOR,Math.sin(a)*(k%3?2.16:2.24));ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.strokeStyle=rgba(AZ,0.3);ctx.lineWidth=1;ctx.stroke();}
+    nodes.forEach(function(n,i){
+      var on=i===sel,b=proj(n.x,FLOOR,n.z),e=proj(n.x*0.4,FLOOR,n.z*0.4);
+      ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=rgba(on?AM:AZ,on?0.75:0.32);ctx.lineWidth=on?1.6:1;ctx.stroke();
+      var kk=0.4+0.6*((t*0.3+i*0.2)%1),pk=proj(n.x*kk,FLOOR,n.z*kk);ctx.beginPath();ctx.arc(pk.x,pk.y,2.4*pk.f,0,TAU);ctx.fillStyle=rgba(on?AM:AZ,0.95);ctx.fill();
+      if(on)glow(b,S*0.62,AM,0.22);
+      ring(n.x,n.z,0.44,on?AM:AZ,on?0.55:0.3,1);
+      var c=proj(n.x,0,n.z);n.sx=c.x;n.sy=c.y;n.f=c.f;n.zz=c.z;
+    });
+    var objs=nodes.map(function(n,i){return{i:i,z:n.zz};});objs.push({i:-1,z:proj(0,0,0).z});
+    objs.sort(function(a,b){return b.z-a.z;});
+    objs.forEach(function(o){
+      if(o.i<0){solid({x:0,y:-0.22,z:0},OCT,OF,0.34,t*0.5,AM);return;}
+      var n=nodes[o.i],on=o.i===sel,m=NS[o.i].p.length,front=[];
+      for(var j=0;j<m;j++){var a=t*0.35+j/m*TAU+o.i,p=proj(n.x+Math.cos(a)*0.44,FLOOR,n.z+Math.sin(a)*0.44);if(p.z>n.zz)pod(p);else front.push(p);}
+      solid(n,CUBE,CF,FLOOR,n.a,on?AM:AZ);
+      front.forEach(pod);
+    });
+        nodes.forEach(function(n,i){if(W<520&&n.zz>0.4&&i!==sel)return;tag(NS[i].n,n.sx,n.sy-S*0.42*n.f-6,i===sel);});
+  }
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;S=Math.min(W*(W<520?0.22:0.2),H*0.3);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw();}
+  function select(i){
+    sel=i;var ns=NS[i];
+    document.getElementById('cl-name').firstChild.nodeValue='node/'+ns.n;
+    document.getElementById('cl-meta').textContent=ns.p.length+' pods · all Running';
+    var ul=document.getElementById('cl-pods');ul.textContent='';
+    ns.p.forEach(function(s){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=s;b.textContent='● Running';li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
+    Array.prototype.forEach.call(document.getElementById('cl-tabs').children,function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+    draw();
+  }
+  document.getElementById('cl-tabs').addEventListener('click',function(e){var k=Array.prototype.indexOf.call(this.children,e.target);if(k>=0)select(k);});
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};moved=0;cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId);}catch(x){}});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);rotY+=dx*0.008;rotX=Math.max(0.2,Math.min(1.1,rotX+dy*0.006));drag={x:e.clientX,y:e.clientY};if(reduce)draw();});
+  function up(e){
+    if(!drag)return;drag=null;cv.classList.remove('drag');
+    if(moved<6){var r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best=-1,bd=60*60;
+      nodes.forEach(function(n,i){var d=(n.sx-mx)*(n.sx-mx)+(n.sy-my)*(n.sy-my);if(d<bd){bd=d;best=i;}});if(best>=0)select(best);}
+  }
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){drag=null;cv.classList.remove('drag');});
+  if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else window.addEventListener('resize',size);
+  if(window.IntersectionObserver)new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(cv);
+  size();
+  if(!reduce){var last=0;(function loop(ts){var d=last?Math.min(0.05,(ts-last)/1000):0;last=ts;if(visible){t+=d;if(!drag)rotY+=d*0.14;draw();}requestAnimationFrame(loop);})(0);}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+  // 3D tilt on cards
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    Array.prototype.forEach.call(document.querySelectorAll('.pc,.ns,.ws'),function(el){
+      el.classList.add('tilt');
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;el.style.transform='perspective(900px) rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg) translateZ(6px)';});
+      el.addEventListener('pointerleave',function(){el.style.transform='';});
+    });
+  }
 })();
 </script>
 </body>
